@@ -1,19 +1,11 @@
-import { createContext, useState, type ReactNode, type SetStateAction } from "react"
+import { useState, type ReactNode } from "react"
 import type { UsuarioLogin } from "../models/UsuarioLogin"
 import { login } from "../services/Service"
-
-interface AuthContextProps {
-	usuario: UsuarioLogin
-	handleLogin(usuario: UsuarioLogin): Promise<void>
-	handleLogout(): void
-	isLoading: boolean
-}
+import { AuthContext } from "./AuthContextBase"
 
 interface AuthProviderProps {
 	children: ReactNode
 }
-
-export const AuthContext = createContext({} as AuthContextProps)
 
 export function AuthProvider({ children }: AuthProviderProps) {
 	const [usuario, setUsuario] = useState<UsuarioLogin>({
@@ -37,6 +29,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
 		}
 	}
 
+	function atualizarUsuario(usuarioAtualizado: UsuarioLogin) {
+		setUsuario((usuarioAtual) => ({
+			...usuarioAtual,
+			...usuarioAtualizado,
+			token: usuarioAtual.token,
+		}))
+	}
+
 	function handleLogout() {
 		setUsuario({
 			id: 0,
@@ -50,7 +50,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
 	return (
 		<AuthContext.Provider
-			value={{ usuario, handleLogin, handleLogout, isLoading }}
+			value={{ usuario, handleLogin, handleLogout, atualizarUsuario, isLoading }}
 		>
 			{children}
 		</AuthContext.Provider>

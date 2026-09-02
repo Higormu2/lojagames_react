@@ -1,6 +1,10 @@
 import CardCart from '../cardcart/CardCart'
+import { useCart } from '../../../contexts/useCart'
 
 function Cart() {
+	const { itens, totalItens, total, aumentarQuantidade, diminuirQuantidade, removerProduto } = useCart()
+	const formatarMoeda = (valor: number) => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+
 	return (
 		<div className="min-h-screen bg-gray-100 py-8">
 			<div className="container mx-auto px-4">
@@ -13,7 +17,19 @@ function Cart() {
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 					{/* Coluna Esquerda: Lista de Produtos */}
 					<div className="lg:col-span-2 space-y-4">
-						<CardCart />
+						{itens.length === 0 ? (
+							<p className="bg-white rounded-lg p-8 text-center text-gray-600">
+								Seu carrinho está vazio.
+							</p>
+						) : itens.map((item) => (
+							<CardCart
+								key={item.produto.id}
+								item={item}
+								aumentar={aumentarQuantidade}
+								diminuir={diminuirQuantidade}
+								remover={removerProduto}
+							/>
+						))}
 					</div>
 
 					{/* Coluna Direita: Resumo da Compra */}
@@ -25,9 +41,9 @@ function Cart() {
 
 							<div className="space-y-3 mb-6">
 								<div className="flex justify-between text-gray-600">
-									<span>Produtos (2)</span>
+									<span>Produtos ({totalItens})</span>
 									<span className="font-semibold text-gray-800">
-										R$ 399,80
+										{formatarMoeda(total)}
 									</span>
 								</div>
 
@@ -49,7 +65,7 @@ function Cart() {
 							<div className="flex justify-between items-center text-lg font-bold py-4 mb-6 border-t border-gray-200">
 								<span className="text-gray-800">Total</span>
 								<span className="text-2xl text-blue-600">
-									R$ 399,80
+									{formatarMoeda(total)}
 								</span>
 							</div>
 

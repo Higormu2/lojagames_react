@@ -8,7 +8,7 @@ function Home() {
 				<div className="container grid grid-cols-1 md:grid-cols-2 text-white">
 					<div className="flex flex-col gap-0 md:gap-1 items-center justify-center py-0 md:py-1">
 						<h2 className="text-3xl md:text-5xl font-bold text-center">
-							Seja bem vinde!
+							Seja bem vindo!
 						</h2>
 						<p className="text-lg md:text-xl text-center">
 							Aqui você encontra os melhores Games!
@@ -30,6 +30,7 @@ function Home() {
 					</div>
 				</div>
 			</div>
+			<ListaProdutos />
 
 		</>
 	)

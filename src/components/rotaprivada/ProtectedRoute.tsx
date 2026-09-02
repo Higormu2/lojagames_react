@@ -1,6 +1,6 @@
 
 import { Navigate } from "react-router-dom"
-import { AuthContext } from "../../contexts/AuthContext"
+import { AuthContext } from "../../contexts/AuthContextBase"
 import { useContext, type ReactNode } from "react"
 
 interface ProtectedRouteProps {

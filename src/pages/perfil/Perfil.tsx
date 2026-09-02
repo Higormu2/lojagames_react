@@ -1,24 +1,80 @@
-import { UserIcon } from "@phosphor-icons/react";
+import { useContext, useEffect, useState, type ChangeEvent, type FormEvent } from "react"
+import { UserIcon } from "@phosphor-icons/react"
+import { AuthContext } from "../../contexts/AuthContextBase"
+import type { UsuarioLogin } from "../../models/UsuarioLogin"
+import { atualizar, buscar } from "../../services/Service"
 
 function Perfil() {
+  const { usuario, atualizarUsuario } = useContext(AuthContext)
+  const [perfil, setPerfil] = useState<UsuarioLogin>(usuario)
+  const [isLoading, setIsLoading] = useState(false)
+
+  useEffect(() => {
+    if (!usuario.id) return
+
+    buscar(`/usuarios/${usuario.id}`, setPerfil, {
+      headers: { Authorization: usuario.token },
+    }).catch(() => alert("Erro ao carregar o perfil!"))
+  }, [usuario.id, usuario.token])
+
+  function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
+    setPerfil({ ...perfil, [e.target.name]: e.target.value })
+  }
+
+  async function salvarPerfil(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setIsLoading(true)
+
+    try {
+      await atualizar("/usuarios/atualizar", perfil, setPerfil, {
+        headers: { Authorization: usuario.token },
+      })
+      atualizarUsuario(perfil)
+      alert("Perfil atualizado com sucesso!")
+    } catch {
+      alert("Erro ao atualizar o perfil!")
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   return (
-    <div className='container mx-auto px-4 sm:px-6 max-w-7xl rounded-2xl overflow-hidden'>
-      <img
-        className='w-full mt-4 h-40 sm:h-56 md:h-72 object-cover border-b-8 border-white rounded-t-2xl'
-        src="https://i.imgur.com/6C49BZQ.jpg"
-        alt="Capa do Perfil"
-      />
+    <div className="container max-w-2xl px-4 py-8 mx-auto">
+      <div className="flex flex-col items-center p-6 bg-white rounded-2xl shadow-sm">
+        <div className="flex items-center justify-center w-28 h-28 mb-4 overflow-hidden rounded-full bg-slate-300">
+          {perfil.foto ? (
+            <img src={perfil.foto} alt={`Foto de ${perfil.nome}`} className="object-cover w-full h-full" />
+          ) : (
+            <UserIcon size={64} weight="bold" className="text-slate-600" />
+          )}
+        </div>
+        <h1 className="mb-6 text-3xl font-bold text-slate-800">Meu Perfil</h1>
 
-      <div className='rounded-full w-28 h-28 sm:w-40 sm:h-40 md:w-56 md:h-56 mx-auto -mt-16 sm:-mt-24 md:-mt-32 border-8 border-white relative z-10 bg-slate-300 flex items-center justify-center'>
-        <UserIcon size={64} weight="bold" className="text-slate-600" />
-      </div>
-
-      <div className="relative -mt-12 sm:-mt-16 md:-mt-20 mb-4 min-h-64 flex flex-col gap-1 bg-slate-600 text-white text-base sm:text-xl md:text-2xl items-center justify-center rounded-b-2xl px-4 py-6 text-center">
-        <p className="font-bold wrap-break-word">Nome do Usuário</p>
-        <p className="text-slate-200 wrap-break-word">usuario@email.com</p>
-        <p className="text-sm sm:text-base text-slate-300">
-          Nascimento: 01/01/2000
-        </p>
+        <form onSubmit={salvarPerfil} className="flex flex-col w-full gap-4">
+          <label className="flex flex-col gap-1">
+            Nome
+            <input name="nome" value={perfil.nome || ""} onChange={atualizarEstado} required className="p-2 border-2 rounded border-slate-700" />
+          </label>
+          <label className="flex flex-col gap-1">
+            E-mail
+            <input type="email" name="usuario" value={perfil.usuario || ""} onChange={atualizarEstado} required className="p-2 border-2 rounded border-slate-700" />
+          </label>
+          <label className="flex flex-col gap-1">
+            Foto (URL)
+            <input name="foto" value={perfil.foto || ""} onChange={atualizarEstado} className="p-2 border-2 rounded border-slate-700" />
+          </label>
+          <label className="flex flex-col gap-1">
+            Data de nascimento
+            <input type="date" name="dataNascimento" value={perfil.dataNascimento || ""} onChange={atualizarEstado} required className="p-2 border-2 rounded border-slate-700" />
+          </label>
+          <label className="flex flex-col gap-1">
+            Nova senha
+            <input type="password" name="senha" value={perfil.senha || ""} onChange={atualizarEstado} minLength={6} required className="p-2 border-2 rounded border-slate-700" />
+          </label>
+          <button type="submit" disabled={isLoading} className="w-full py-2 mt-2 text-white rounded bg-teal-600 hover:bg-teal-800">
+            {isLoading ? "Salvando..." : "Salvar alterações"}
+          </button>
+        </form>
       </div>
     </div>
   )

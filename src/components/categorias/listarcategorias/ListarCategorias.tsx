@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react"
-import { AuthContext } from "../../../contexts/AuthContext"
+import { AuthContext } from "../../../contexts/AuthContextBase"
 import { buscar } from "../../../services/Service"
 import CardCategorias from "../cardcategorias/CardCategorias"
 import type { Categoria } from "../../../models/Categoria"

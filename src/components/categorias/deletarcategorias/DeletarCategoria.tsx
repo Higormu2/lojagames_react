@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { AuthContext } from "../../../contexts/AuthContext"
+import { AuthContext } from "../../../contexts/AuthContextBase"
 import { buscar, deletar } from "../../../services/Service"
 import type { Categoria } from "../../../models/Categoria"
 

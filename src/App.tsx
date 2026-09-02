@@ -6,10 +6,17 @@ import ListarCategorias from "./components/categorias/listarcategorias/ListarCat
 import Footer from "./components/footer/Footer"
 import Navbar from "./components/navbar/Navbar"
 import ProtectedRoute from "./components/rotaprivada/ProtectedRoute"
-import { AuthContext, AuthProvider } from "./contexts/AuthContext"
+import { AuthProvider } from "./contexts/AuthContext"
+import { AuthContext } from "./contexts/AuthContextBase"
 import Cadastro from "./pages/cadastro/Cadastro"
 import Home from "./pages/home/Home"
 import Login from "./pages/login/Login"
+import ListaProdutos from "./components/produtos/listaprodutos/ListaProdutos"
+import DeletarProduto from "./components/produtos/deletarproduto/DeletarProduto"
+import FormProduto from "./components/produtos/formproduto/FormProduto"
+import Cart from "./components/carrinho/cart/Cart"
+import { CartProvider } from "./contexts/CartContext"
+import Perfil from "./pages/perfil/Perfil"
 
 function AppLayout() {
 	const { usuario } = useContext(AuthContext)
@@ -23,6 +30,11 @@ function AppLayout() {
 					<Route path="/" element={<Login />} />
 					<Route path="/cadastro" element={<Cadastro />} />
 					<Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+					<Route path="/produtos" element={<ProtectedRoute><ListaProdutos /></ProtectedRoute>} />
+					<Route path="/editarproduto/:id" element={<ProtectedRoute><FormProduto /></ProtectedRoute>} />
+					<Route path="/deletarproduto/:id" element={<ProtectedRoute><DeletarProduto /></ProtectedRoute>} />
+					<Route path="/carrinho" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+					<Route path="/perfil" element={<ProtectedRoute><Perfil /></ProtectedRoute>} />
 					<Route path="/categorias" element={<ProtectedRoute><ListarCategorias /></ProtectedRoute>} />
 					<Route path="/cadastrarcategoria" element={<ProtectedRoute><FormCategoria /></ProtectedRoute>} />
 					<Route path="/editarcategoria/:id" element={<ProtectedRoute><FormCategoria /></ProtectedRoute>} />
@@ -38,9 +50,11 @@ function AppLayout() {
 function App() {
 	return (
 		<AuthProvider>
-			<BrowserRouter>
-				<AppLayout />
-			</BrowserRouter>
+			<CartProvider>
+				<BrowserRouter>
+					<AppLayout />
+				</BrowserRouter>
+			</CartProvider>
 		</AuthProvider>
 	)
 }

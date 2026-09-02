@@ -1,7 +1,9 @@
 import axios from "axios"
 
+export const API_URL = "https://lojagames-moom.onrender.com"
+
 const api = axios.create({
-	baseURL: "https://lojagames-moom.onrender.com",
+	baseURL: API_URL,
 })
 
 export const cadastrarUsuario = async (

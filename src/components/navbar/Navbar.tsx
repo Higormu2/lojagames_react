@@ -1,12 +1,14 @@
 import { ListIcon, ShoppingCartIcon, SignOutIcon, UserIcon } from "@phosphor-icons/react"
 import { useContext } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { AuthContext } from "../../contexts/AuthContext"
+import { AuthContext } from "../../contexts/AuthContextBase"
 import SearchForm from "./SearchForm"
+import { useCart } from "../../contexts/useCart"
 
 function Navbar() {
 	const navigate = useNavigate()
 	const { handleLogout } = useContext(AuthContext)
+	const { totalItens } = useCart()
 
 	function sair() {
 		handleLogout()
@@ -56,11 +58,12 @@ function Navbar() {
 						>
 							<ShoppingCartIcon size={32} weight="bold" />
 							<span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-								0
+								{totalItens}
 							</span>
 						</Link>
 						<button
 							aria-label="Sair"
+							onClick={sair}
 							className="hover:opacity-80 transition-opacity cursor-pointer"
 						>
 							<SignOutIcon size={32} weight="bold" />
@@ -115,13 +118,14 @@ function Navbar() {
 				>
 					<span className="relative flex items-center">
 						<ShoppingCartIcon size={24} weight="bold" />
-						<span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-							0
+										<span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+											{totalItens}
 						</span>
 					</span>
 					Carrinho
 				</Link>
 				<button
+					onClick={sair}
 					className="flex items-center gap-2 hover:underline text-left cursor-pointer"
 				>
 					<SignOutIcon size={24} weight="bold" />
